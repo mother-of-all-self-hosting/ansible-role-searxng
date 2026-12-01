@@ -138,6 +138,9 @@
     mode: "0644"
   register: searxng_systemd_service_result
 
+- name: Determine whether SearXNG container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether SearXNG needs a restart
   ansible.builtin.set_fact:
     searxng_restart_necessary: >-
@@ -151,4 +154,5 @@
         or searxng_network_creation_result_ansible_module.changed | default(false)
         or searxng_network_creation_result_command.changed | default(false)
         or searxng_systemd_service_result.changed | default(false)
+        or searxng_container_stale | bool
       }}

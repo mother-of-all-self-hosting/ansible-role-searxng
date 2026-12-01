@@ -101,7 +101,7 @@
     - name: Ensure SearXNG container image is built
       community.docker.docker_image_build:
         name: "{{ searxng_container_image_self_build_name }}"
-        dockerfile: Dockerfile
+        dockerfile: container/Dockerfile
         path: "{{ searxng_container_image_self_build_src_files_path }}"
         pull: true
         rebuild: "{{ 'always' if searxng_git_pull_results.changed | bool else 'never' }}"

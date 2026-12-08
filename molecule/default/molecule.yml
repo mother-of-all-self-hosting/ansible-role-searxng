@@ -65,11 +65,15 @@ provisioner:
           search:
             safe_search: 2
 
+        # The engine switched off below has to be one that the unconfigured
+        # image both loads and enables. Wikipedia, Wikidata and OpenStreetMap
+        # will not do: SearXNG refuses to load them at all unless
+        # `general.contact_url` is set, so they are simply absent from /config.
         searxng_configuration_extension_yaml: |
           search:
             autocomplete: google
           engines:
-            - name: wikipedia
+            - name: duckduckgo
               disabled: true
 
         # Variables required for SearXNG to connect to the Valkey data-store (via Unix socket)

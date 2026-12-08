@@ -146,15 +146,18 @@
               - not searxng_control_config.json.limiter['botdetection.ip_limit.link_token']
               - searxng_control_config.json.safe_search != 2
               - searxng_control_config.json.autocomplete != 'google'
-              - searxng_control_config.json.engines | selectattr('name', 'eq', 'wikipedia') | map(attribute='enabled') | list == [true]
+              - searxng_control_config.json.engines | selectattr('name', 'eq', 'duckduckgo') | map(attribute='enabled') | list == [true]
               - searxng_control_bot.status == 200
             fail_msg: >-
-              The unconfigured SearXNG already reports what this role is supposed to
-              configure, so nothing below can be credited to the role:
+              The unconfigured SearXNG does not start out the way the checks below
+              rely on - it either already reports what this role is supposed to
+              configure or lacks something they compare against - so nothing below
+              could be credited to the role:
               instance_name={{ searxng_control_config.json.instance_name }},
               limiter={{ searxng_control_config.json.limiter }},
               safe_search={{ searxng_control_config.json.safe_search }},
               autocomplete={{ searxng_control_config.json.autocomplete }},
+              duckduckgo={{ searxng_control_config.json.engines | selectattr('name', 'eq', 'duckduckgo') | map(attribute='enabled') | list }},
               crawler got {{ searxng_control_bot.status }}
             success_msg: >-
               The unconfigured SearXNG calls itself
@@ -194,19 +197,19 @@
               - searxng_config.json.instance_name == searxng_config_searxng_instance_name
               - searxng_config.json.safe_search == 2
               - searxng_config.json.autocomplete == 'google'
-              - searxng_config.json.engines | selectattr('name', 'eq', 'wikipedia') | map(attribute='enabled') | list == [false]
+              - searxng_config.json.engines | selectattr('name', 'eq', 'duckduckgo') | map(attribute='enabled') | list == [false]
             fail_msg: >-
               The running SearXNG does not reflect the role's configuration:
               instance_name={{ searxng_config.json.instance_name }}
               (expected "{{ searxng_config_searxng_instance_name }}"),
               safe_search={{ searxng_config.json.safe_search }} (expected 2),
               autocomplete={{ searxng_config.json.autocomplete }} (expected google),
-              wikipedia={{ searxng_config.json.engines | selectattr('name', 'eq', 'wikipedia') | map(attribute='enabled') | list }}
+              duckduckgo={{ searxng_config.json.engines | selectattr('name', 'eq', 'duckduckgo') | map(attribute='enabled') | list }}
               (expected [false])
             success_msg: >-
               The running SearXNG calls itself
               "{{ searxng_config.json.instance_name }}", searches safely, completes
-              with google and has wikipedia switched off - so both
+              with google and has duckduckgo switched off - so both
               `searxng_config_additional_configurations` and
               `searxng_configuration_extension_yaml` reached it, and the role's
               recursive merge kept the `search:` keys that came from each

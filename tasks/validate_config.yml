@@ -39,6 +39,12 @@
     - searxng_gid
     - searxng_config_server_secret_key
 
+- name: Fail if SearXNG architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ searxng_architecture }}`) which is not currently supported.
+  when: "searxng_architecture not in ['amd64', 'arm32', 'arm64']"
+
 - name: Run if SearXNG + Redis integration is enabled
   when: searxng_redis_is_configured | bool
   block:

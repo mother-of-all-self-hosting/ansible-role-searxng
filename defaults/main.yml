@@ -36,6 +36,8 @@ searxng_data_path: "{{ searxng_base_path }}/data"
 # the release counter carry the information. See `../bin/compute-next-tag.sh`.
 searxng_version: latest
 
+searxng_architecture: amd64
+
 searxng_uid: ""
 searxng_gid: ""
 

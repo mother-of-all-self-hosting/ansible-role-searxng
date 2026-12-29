@@ -60,6 +60,7 @@
         - "{{ searxng_base_path }}/env"
         - "{{ searxng_base_path }}/labels"
         - "{{ searxng_data_path }}/settings.yml"
+        - "{{ searxng_data_path }}/limiter.toml"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ searxng_identifier }}.service"
 
 - name: Determine whether SearXNG container is stale
